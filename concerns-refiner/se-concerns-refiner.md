@@ -1,73 +1,51 @@
 ---
-name: concerns-dev
-description: Formulate and refine rigorous interrogative concern statements for system modeling and architecture definition aligned with ISO/IEC/IEEE 42010, ISO/IEC/IEEE 24641, ISO/IEC/IEEE 15288, and INCOSE NRMv2. Use when defining architectural viewpoints, eliciting stakeholder interests, translating risks into model questions, or scoping lifecycle concerns. Do NOT use for drafting design-input "shall" requirements or writing operational needs statements.
+name: se-concern-refiner-v3
+description: Refine raw stakeholder inputs, risks, and lifecycle interests into paired, interrogative concern statements aligned with ISO/IEC/IEEE 15288, 24641, and 42010. Use when eliciting stakeholder needs, defining architecture viewpoints, analyzing operational concerns, translating stakeholder interviews or risk items into engineering concerns, or preparing inputs for requirements transformation.
 ---
 
-# concerns-dev
+# SE Concern Refiner V3
 
-The `concerns-dev` skill guides systems engineers and architects in creating, refining, and decomposing architectural concern statements into rigorous interrogative questions. It guarantees clear separation between concerns (interrogative architectural drivers), needs (stakeholder outcome expectations), and requirements (technical design constraints).
+Refine raw stakeholder inputs, risks, and lifecycle interests into paired, interrogative concern statements aligned with ISO/IEC/IEEE 15288, ISO/IEC/IEEE 24641, and ISO/IEC/IEEE 42010.
 
-## Systems Engineering Ontological Hierarchy
+## When to Use
 
-- **Concern (ISO/IEC/IEEE 42010):** Any topic of interest pertaining to the entity under consideration or its architecture. Must be framed as an **interrogative question** that the architecture and model must answer to satisfy a stakeholder role or lifecycle interest.
-- **Need (INCOSE NRMv2 / ISO 29148):** What stakeholders need the system to accomplish to solve a problem or realize an opportunity. Phrased as an operational expectation of value (without "shall") and validated in the operational environment.
-- **Requirement (ISO/IEC/IEEE 15288 / 29148):** An unambiguous, verifiable technical obligation imposed on the system-of-interest design ("shall").
+- Refining raw stakeholder statements, interview notes, risks, or lifecycle interests into clear interrogative concerns.
+- Preparing problem-space concern inputs for architecture viewpoint definition or downstream needs/requirements work.
+- Structuring paired concern formulations across ISO/IEC/IEEE 15288, 24641, and 42010 contexts.
 
-## Syntactic & Semantic Rules
+## When NOT to Use
 
-1. **Strict Interrogative Syntax:**
-   - Every concern statement MUST be a grammatically complete question ending with a question mark (`?`).
-   - Open with active interrogative stems: *"What..."*, *"How..."*, *"Have we discovered..."*, *"To what extent..."*, *"Under what operational conditions..."*, or *"Which external interfaces..."*.
-   - Never write a concern as a declarative sentence, an imperative command ("Analyze safety"), or a passive label ("Safety Concern").
+- Drafting binding design-input "shall" requirements directly (use `needs-requirements-companion`).
+- Defining full viewpoint filter/render/criterion contracts (use `viewpoint-modeler`) or behavioral state/action models (use `behavior-modeler`).
 
-2. **Naming Convention:**
-   - Name each concern using PascalCase ending with the `Concern` suffix:
-     `[ActionVerb | SubjectNoun][LifecycleDomain]Concern`
-   - Examples: `ElicitStakeholderNeedsConcern`, `StakeholderIdentificationConcern`, `DegradedModeRecoveryConcern`.
+## Core Rules & Naming Conventions
 
-3. **Solution-Independence:**
-   - Keep concerns rooted in the problem space, operational context, or architectural evaluation criteria. Do not presuppose a specific vendor, product, or low-level design solution.
+1. **Interrogative Concern Form:** Express refined concerns as clear questions ending with `?` rather than imperatives, system "shall" statements, or vague topic labels.
+2. **Paired Concern Framing:** Structure related concerns as complementary pairs where appropriate (such as operational capability/effectiveness paired with risk, constraint, or lifecycle feasibility).
+3. **Standards Traceability:** Keep concern refinement grounded in ISO/IEC/IEEE 15288, 24641, and 42010 concepts without mixing in solution design.
 
-4. **Standards Traceability:**
-   - Map every concern to its governing lifecycle process in ISO/IEC/IEEE 15288 / ISO/IEC/IEEE 24641:
-     - **Enterprise Tier (ISO 24641 Cl. 9.2):** Strategic PTO, enterprise target architecture, capability roadmaps, enterprise ConOps.
-     - **Operational Tier (ISO 24641 Cl. 9.3):** Operational boundaries, actors/stakeholders, use case scenarios, operational modes, OpsCon.
-     - **System Analysis Tier (ISO 24641 Cl. 9.6):** Safety, reliability, security, and resilience.
+## Diagnostic Probes
+
+- **Complementary Tension:** What complementary question (such as operational effectiveness paired with risk, constraint, or lifecycle feasibility) completes the concern pair?
+- **Stakeholder & Lifecycle Lens:** Which stakeholder role and lifecycle stage (Concept, Development, Production, Utilization, Support, or Retirement) drive this concern?
+- **Viewpoint & Need Bridge:** Which ISO 42010 viewpoint or ISO 24641 deliverable evaluates this concern, and what downstream operational need does it inform?
 
 ## Step-by-Step Workflow
 
-1. **Context & Role Identification:**
-   - Identify the System-of-Interest (SoI) or enterprise entity.
-   - Identify the stakeholder class holding the concern (e.g., Operator, Maintainer, Certification Authority, Enterprise Strategist, Acquirer).
-   - Identify the ISO 24641 / 15288 process area and applicable architecture viewpoint.
+1. **Parse Raw Input & Context:** Extract stakeholder interests, risks, or lifecycle constraints from the source text.
+2. **Identify Core Tensions or Pairs:** Surface the underlying architectural questions and complementary concern pairs.
+3. **Draft Interrogative Statements:** Write clear, solution-neutral questions ending in `?` and link each to its lifecycle or viewpoint context.
+4. **Verify Ontological Separation:** Confirm statements remain concerns rather than needs or technical requirements.
 
-2. **Surface Underlying Risks and Lifecycle Decisions:**
-   - Analyze source inputs (PTOs, operational scenarios, gap analyses, safety hazards).
-   - Determine the fundamental uncertainty, risk, or decision the model must illuminate.
+## Standard Deliverables
 
-3. **Draft the Interrogative Statement:**
-   - Formulate the primary question focusing on completeness, feasibility, operational effectiveness, or risk mitigation.
-   - For complex, multi-faceted topics, decompose the primary concern into cohesive sub-concerns (e.g., nominal vs. degraded operations).
+### Refined Concern Pair Specification
 
-4. **Package the Output Specification:**
-   - Produce the formal Concern Specification Card adhering to the output contract below.
+- **Source Input / Risk:** Raw stakeholder statement, risk, or lifecycle interest
+- **Paired Interrogative Concerns:** Two complementary questions (`?`) capturing the core architectural tension
+- **Standards & Viewpoint Context:** Relevant ISO/IEC/IEEE 15288, 24641, or 42010 framing and target viewpoint
 
-## Output Schema
+## Gotchas
 
-Output each concern using the following standardized template:
-
-### `[PascalCaseConcernName]`
-
-- **Interrogative Statement:** "[Complete, unambiguous interrogative question?]"
-- **Governing Process:** [ISO 24641 / ISO 15288 Process and Clause, e.g., Clause 9.3 Perform Operational Analysis]
-- **Stakeholder Class:** [e.g., Operational Commander, Regulatory Certifier, Systems Architect]
-- **Governing Viewpoint:** [ISO 42010 Architecture Viewpoint, e.g., Operational Context Viewpoint, Security Assurance Viewpoint]
-- **Lifecycle Stage:** [e.g., Concept, Development, Utilization, Support, Retirement]
-- **Downstream Artifacts:** [Expected derived Needs, MOEs, or Verification/Validation Scenarios]
-- **Rationale:** [1–2 sentences explaining why answering this question is critical to mission success]
-
-## Anti-Patterns & Guardrails
-
-- **The "Shall" Contamination:** NEVER include "shall", "will", or "should" in a concern statement.
-- **The Pseudo-Concern Label:** Prohibit non-interrogative strings like "Reliability Concern: High MTBF". Reframe as: "How does the system maintain an operational availability exceeding 99.5% during continuous operations?"
-- **Trivial Binary Questions:** Avoid shallow yes/no inquiries unless auditing exhaustive lifecycle completeness (e.g., prefer "How are safety-critical failures isolated?" over "Is the system safe?").
+- Avoid converting stakeholder wishes directly into "shall" requirements before framing the underlying architectural concern.
+- Avoid single-sided questions that ignore trade-offs or risk exposure when a paired concern is needed.
