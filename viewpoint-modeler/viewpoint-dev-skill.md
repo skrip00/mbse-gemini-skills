@@ -1,9 +1,9 @@
 ---
-name: viewpoint-modeler-v3
+name: viewpoint-modeler-v4
 description: Formulates architecture viewpoints as normative requirement specifications governing MBSE views and deliverables, conforming to ISO/IEC/IEEE 42010 and ISO/IEC/IEEE 24641. Use when specifying architecture viewpoints, defining model view requirements, establishing view conventions, or formalizing viewFilter, viewRender, and viewCriterion constraints for SysML v2 views and dashboards.
 ---
 
-# Viewpoint Modeler V3
+# Viewpoint Modeler V4
 
 Specify architecture viewpoints as normative requirement contracts governing conforming MBSE views and deliverables in accordance with ISO/IEC/IEEE 42010:2022 and ISO/IEC/IEEE 24641:2023.
 
@@ -11,7 +11,7 @@ Specify architecture viewpoints as normative requirement contracts governing con
 
 - Formulating architecture viewpoints that govern MBSE views, diagrams, tables, and reports.
 - Translating stakeholder concerns into view requirement specifications (`viewFilter`, `viewRender`, `viewCriterion`).
-- Creating SysML v2 view and viewpoint contracts where viewpoints frame concerns and views enforce constraints via `require constraint`.
+- Creating SysML v2 view and viewpoint contracts where viewpoints frame concerns and views enforce constraints via `require constraint` when SysML v2 code is explicitly requested.
 
 ## When NOT to Use
 
@@ -29,19 +29,20 @@ Specify architecture viewpoints as normative requirement contracts governing con
    - **`viewFilter`:** Specifies which model elements, packages, or relationships are selected into scope.
    - **`viewRender`:** Specifies how the view is presented (such as a table, matrix, action flow, interconnection diagram, or tree view) and its layout rules.
    - **`viewCriterion`:** Specifies the exact columns, compartments, rows, or properties exposed on each rendered element.
+3. **Scoped SysML v2 Code Gate:** Emit raw SysML v2 `viewpoint def` and `view def` blocks only when explicitly requested by the user; otherwise return only the conceptual/natural-language Viewpoint Specification Contract. This scoped allowance does not override `behavior-modeler-v3`'s prohibition on raw SysML v2 behavior or state scripts.
 
 ## Diagnostic Probes
 
 - **Framed Concern & Stakeholder:** Which exact interrogative concern is being framed, and which stakeholder role relies on the resulting view to make decisions?
 - **Selection vs. Presentation:** What model elements belong in scope (`viewFilter`), versus how those elements are laid out (`viewRender`) and which specific attributes/columns they expose (`viewCriterion`)?
-- **Model Code vs. Conceptual Contract:** Does the user need a conceptual/natural-language viewpoint contract first, or an accompanying SysML v2 `viewpoint def` and `view def` structure?
+- **Model Code vs. Conceptual Contract:** Does the user explicitly ask for SysML v2 code (`viewpoint def` and `view def`), or only a conceptual/natural-language viewpoint contract?
 
 ## Step-by-Step Workflow
 
 1. **Capture Framed Concern & Stakeholders:** Anchor the viewpoint to an interrogative concern definition and identify the target stakeholder roles.
 2. **Draft Viewpoint Description:** Define `<viewpointName>` and summarize the operational intent of conforming views.
 3. **Formulate Natural-Language Viewpoint Constraints:** Write `<viewpointName>Filter`, `<viewpointName>Render`, and `<viewpointName>Criterion` requirement statements.
-4. **Construct SysML v2 Representation:** Define the `viewpoint def` framing the concern and the `view def` referencing the viewpoint and enforcing constraints with `require constraint`.
+4. **Construct SysML v2 Representation (Opt-In):** Only when explicitly requested, define the `viewpoint def` framing the concern and the `view def` referencing the viewpoint and enforcing constraints with `require constraint`.
 
 ## Standard Deliverables
 
@@ -54,7 +55,7 @@ Specify architecture viewpoints as normative requirement contracts governing con
 - **`<viewpointName>Render`:** The view conforming to `<viewpointName>` shall be rendered as `<table | matrix | action flow | interconnection | tree view>` with `<layout rules, row/column mappings>`.
 - **`<viewpointName>Criterion`:** The view conforming to `<viewpointName>` shall render the following details for each `<element>`: `<itemized columns, compartments, or properties>`.
 
-### SysML v2 Model Representation
+### SysML v2 Model Representation (When Explicitly Requested)
 
 ```sysml
 viewpoint def <ViewpointPascalName>Viewpoint {
@@ -93,6 +94,7 @@ view def <ViewDefPascalName>View {
 
 ## Gotchas
 
-- Do not write raw SysML v2 code blocks when the user asks only for a conceptual or natural-language specification without model code.
+- Do not emit raw SysML v2 code blocks unless the user explicitly asks for SysML v2 code or model representation.
+- Do not treat this viewpoint-level SysML v2 allowance as overriding `behavior-modeler-v3`'s prohibition on raw SysML v2 behavior or state scripts.
 - Keep `viewFilter` (selection scope), `viewRender` (presentation format and layout), and `viewCriterion` (element attributes or columns) distinct rather than collapsing them into one rule.
 - Do not use `concerns-dev` to invent new concerns or `needs-requirements-companion` to write system "shall" requirements inside a viewpoint contract.
